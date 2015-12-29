@@ -2,7 +2,7 @@ Setting up a Tridion > DD4T 2 stack can be done pretty quick. You need three thi
 
 1. A Tridion environment setup and configured
 2. [Maven](https://maven.apache.org/run-maven/index.html)
-3. [The Tridion and DD4T Java dependencies in your local repository.](https://github.com/dd4t/dd4t-2-java/wiki/Dependency-Management)
+3. [The Tridion and other dependencies in your local repository.](https://github.com/dd4t/dd4t-2-java/wiki/Dependency-Management)
 
 If that's all there, follow the steps below to get started:
 
