@@ -115,22 +115,22 @@ in to:
 
 Next, comment out the *entire* following section:
 
-`    <bean id="cacheMessageListener" class="org.dd4t.core.caching.jms.impl.JMSCacheMessageListener"/>`
-    `<bean id="jmsExceptionListener" class="org.dd4t.core.caching.jms.impl.JMSExceptionListener"/>`
-    `<bean id="jmsCacheMonitor" class="org.dd4t.core.caching.jms.impl.JMSCacheMonitor" />`
-    `<bean id="jmsTransportListener" class="org.dd4t.core.caching.jms.impl.JMSTransportListener"/>`
+`		    <bean id="cacheMessageListener" class="org.dd4t.core.caching.jms.impl.JMSCacheMessageListener"/>`
+		    `<bean id="jmsExceptionListener" class="org.dd4t.core.caching.jms.impl.JMSExceptionListener"/>`
+		    `<bean id="jmsCacheMonitor" class="org.dd4t.core.caching.jms.impl.JMSCacheMonitor" />`
+		    `<bean id="jmsTransportListener" class="org.dd4t.core.caching.jms.impl.JMSTransportListener"/>`
 
-    `<bean id="connectionFactory" class="org.apache.activemq.ActiveMQConnectionFactory">`
-        `<property name="brokerURL" value="${jms.brokerUrl}"/>`
-        `<property name="userName" value="${jms.userName}"/>`
-        `<property name="password" value="${jms.password}"/>`
-        `<property name="exceptionListener" ref="jmsExceptionListener"/>`
-        `<property name="transportListener" ref="jmsTransportListener"/>`
-    `</bean>`
+		    `<bean id="connectionFactory" class="org.apache.activemq.ActiveMQConnectionFactory">`
+		        `<property name="brokerURL" value="${jms.brokerUrl}"/>`
+		        `<property name="userName" value="${jms.userName}"/>`
+		        `<property name="password" value="${jms.password}"/>`
+		        `<property name="exceptionListener" ref="jmsExceptionListener"/>`
+		        `<property name="transportListener" ref="jmsTransportListener"/>`
+		    `</bean>`
 
-    `<jms:listener-container container-type="default" destination-type="topic" connection-factory="connectionFactory" acknowledge="auto">`
-        `<jms:listener destination="${jms.topicName}" ref="cacheMessageListener" method="onMessage"/>`
-    `</jms:listener-container>`
+		    `<jms:listener-container container-type="default" destination-type="topic" connection-factory="connectionFactory" acknowledge="auto">`
+		        `<jms:listener destination="${jms.topicName}" ref="cacheMessageListener" method="onMessage"/>`
+		    `</jms:listener-container>`
 
 ##5. That's all folks!
 
