@@ -5,3 +5,5 @@ This wiki serves as both the documentation for application developers using DD4T
 ## Using DD4T 2.0 Java
 
 [Quick Start Guide](https://github.com/dd4t/dd4t-2-java/wiki/Quick-Start-guide-for-DD4T-2-Java)
+
+[Dependency Management](https://github.com/dd4t/dd4t-2-java/wiki/Dependency-Management)
