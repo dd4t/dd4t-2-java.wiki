@@ -6,30 +6,30 @@ Setting up a Tridion > DD4T 2 stack can be done pretty quick. You need three thi
 
 If that's all there, follow the steps below to get started:
 
-# 1. Installing the DD4T templates
+## 1. Installing the DD4T templates
 
-## Downloading and running the installer
+### Downloading and running the installer
 * Download the zip package from [here](https://github.com/dd4t/DD4T.TridionTemplates/releases) and unpack it.
 * Run the install-templates.bat and follow the steps. 
 
 It couldn't be easier!
 
-## Creating your first Page Template
+### Creating your first Page Template
 Open the SDL Tridion Template Builder (if you don't have it installed, start Internet Explorer and browse to any Tridion CME, then click on the Tools ribbon and download the template builder from there).
 
 Create a page template, give it any name you like, and add the 'Generate dynamic page' DD4T template building block to it. Save and close the template.
 
-## Creating your first Component Template
+### Creating your first Component Template
 Create a component template, give it any name you like, and add the 'Generate dynamic component presentation' DD4T template building block to it. Save and close the template.
 Open the component template again, but this time from the CME. Link it to one ore more schemas.
 
 You are now ready to publish pages.
 
-#2. Creating a bare dd4t-2-java Spring MVC web application based on the DD4T Archetype
+##2. Creating a bare dd4t-2-java Spring MVC web application based on the DD4T Archetype
 
 To create a complete, but minimal Spring MVC web application to develop with, create a new project based on a Maven archetype:
 
-##Command Line:
+###Command Line:
 1. Create an empty directory where you want to develop the web application in
 2. Execute the following command after replacing the parameters in between the brackets ([com.example] and [mywebapp]):
 
@@ -82,7 +82,7 @@ To create a complete, but minimal Spring MVC web application to develop with, cr
 
 5. You can now open the project using your favourite IDE.
 
-##IDE
+###IDE
 
 For setting up a webapp based on the dd4t-2-java through your IDE, you will need to enter the following information:
 
@@ -97,13 +97,13 @@ For setting up a webapp based on the dd4t-2-java through your IDE, you will need
  - For **IntelliJ IDEA**, follow this guide: https://www.jetbrains.com/idea/help/add-archetype-dialog.html
  
 
-#3. Configure cd_storage_conf.xml, logback.xml, dd4t.properties and cd_dynamic.conf.xml
+##3. Configure cd_storage_conf.xml, logback.xml, dd4t.properties and cd_dynamic.conf.xml
 
 Navigate to *src/main/resources/WEB-INF/classes* of your created webapp and configure the Tridion configuration files like you normally would.
 
 In addition, configure the **dd4t.properties** file. The properties are self-explanatory.
 
-4# Using JMS cache invalidation
+##4 Using JMS cache invalidation
 
 If you do **not** want to use cache invalidation, open up src/main/resources/WEB-INF/classes/dispatcher-servlet.xml and change the following line:
 
@@ -132,4 +132,6 @@ Next, comment out the *entire* following section:
         `<jms:listener destination="${jms.topicName}" ref="cacheMessageListener" method="onMessage"/>`
     `</jms:listener-container>`
 
-#5. That's all. Your next step should be to create a normal web app run configuration in your IDE to run the application.
+##5. That's all folks!
+
+Your next step should be to create a normal web app run configuration in your IDE to run the application.
