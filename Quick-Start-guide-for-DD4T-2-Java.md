@@ -25,15 +25,19 @@ Open the component template again, but this time from the CME. Link it to one or
 
 You are now ready to publish pages.
 
-##2. Creating a bare dd4t-2-java Spring MVC web application based on the DD4T Archetype
+## 2. Creating a bare dd4t-2-java Spring MVC web application based on the DD4T Archetype
 
 To create a complete, but minimal Spring MVC web application to develop with, create a new project based on a Maven archetype:
 
-###Command Line:
+### Command Line:
 1. Create an empty directory where you want to develop the web application in
 2. Execute the following command after replacing the parameters in between the brackets ([com.example] and [mywebapp]):
 
-		mvn archetype:generate -DgroupId=[com.example] -DartifactId=[mywebapp] -DarchetypeGroupId=org.dd4t -DarchetypeArtifactId=dd4t-spring-mvc-archetype -DarchetypeVersion=1.5  -DarchetypeCatalog=remote -DarchetypeCatalog=http://repo1.maven.org/maven2
+		mvn archetype:generate -DgroupId=com.trivident -DartifactId=dd4t-example-webapp -DarchetypeGroupId=org.dd4t -DarchetypeArtifactId=dd4t-web8-archetype -DarchetypeVersion=1.0 -DarchetypeCatalog=remote 
+
+3. If you are on SDL Tridion 2013, use this command instead:
+
+		mvn archetype:generate -DgroupId=com.trivident -DartifactId=dd4t-example-webapp -DarchetypeGroupId=org.dd4t -DarchetypeArtifactId=dd4t-spring-mvc-archetype -DarchetypeVersion=1.5 -DarchetypeCatalog=remote 
 
 3. Enter the requested information. Maven will ask you to specify a version (defaults to 1.0-SNAPSHOT) and will then ask you to confirm the settings.
 
@@ -82,7 +86,7 @@ To create a complete, but minimal Spring MVC web application to develop with, cr
 
 5. You can now open the project using your favourite IDE.
 
-###IDE
+### IDE
 
 For setting up a webapp based on the dd4t-2-java through your IDE, you will need to enter the following information:
 
@@ -93,17 +97,22 @@ For setting up a webapp based on the dd4t-2-java through your IDE, you will need
 3. ArchetypeVersion=**1.5**
 
  - For **Eclipse** you need the **m2eclipse** plugin. A nice guide on how to fully integrate can be found here: http://www.theserverside.com/news/1363817/Introduction-to-m2eclipse
+
+ -- Alternatively, you can create an Eclipse project from the command line and import it as an existing project:
+
+               mvn eclipse:eclipse
+
  
  - For **IntelliJ IDEA**, follow this guide: https://www.jetbrains.com/idea/help/add-archetype-dialog.html
  
 
-##3. Configure cd_storage_conf.xml, logback.xml, dd4t.properties and cd_dynamic.conf.xml
+## 3. Configure cd_storage_conf.xml, logback.xml, dd4t.properties and cd_dynamic.conf.xml
 
 Navigate to *src/main/resources/WEB-INF/classes* of your created webapp and configure the Tridion configuration files like you normally would.
 
 In addition, configure the **dd4t.properties** file. The properties are self-explanatory.
 
-##4 Using JMS cache invalidation
+## 4 Using JMS cache invalidation
 
 If you do **not** want to use cache invalidation, open up src/main/resources/WEB-INF/classes/dispatcher-servlet.xml and change the following line:
 
@@ -132,6 +141,6 @@ Next, comment out the *entire* following section:
 		        <jms:listener destination="${jms.topicName}" ref="cacheMessageListener" method="onMessage"/>
 		    </jms:listener-container>
 
-##5. That's all folks!
+## 5. That's all folks!
 
 Your next step should be to create a normal web app run configuration in your IDE to run the application.
