@@ -33,7 +33,12 @@ To create a complete, but minimal Spring MVC web application to develop with, cr
 1. Create an empty directory where you want to develop the web application in
 2. Execute the following command after replacing the parameters in between the brackets ([com.example] and [mywebapp]):
 
-		mvn archetype:generate -DgroupId=[com.example] -DartifactId=[mywebapp] -DarchetypeGroupId=org.dd4t -DarchetypeArtifactId=dd4t-web8-archetype -DarchetypeVersion=1.0 -DarchetypeCatalog=remote 
+For **Web 8**:
+		mvn archetype:generate -DgroupId=[com.example] -DartifactId=[mywebapp] -DarchetypeGroupId=org.dd4t -DarchetypeArtifactId=dd4t-web8-archetype -DarchetypeVersion=1.1 -DarchetypeCatalog=remote 
+
+For **Tridion 2011 / 2013**:
+
+		mvn archetype:generate -DgroupId=[com.example] -DartifactId=[testapp] -DarchetypeGroupId=org.dd4t -DarchetypeArtifactId=dd4t-spring-mvc-archetype -DarchetypeVersion=1.6 -DarchetypeCatalog=remote
 
 3. If you are on SDL Tridion 2013, use this command instead:
 
@@ -92,9 +97,11 @@ For setting up a webapp based on the dd4t-2-java through your IDE, you will need
 
 1. Archetype GroupId=**org.dd4t**
 
-2. Archetype ArtifactId=**dd4t-spring-mvc-archetype**
+2. Archetype ArtifactId=**dd4t-web8-archetype**
 
-3. ArchetypeVersion=**1.5**
+3. ArchetypeVersion=**1.1**
+
+(note, for Tridion 2013 / 2011 use 'dd4t-spring-mvc-archetype' with version *1.6*
 
  - For **Eclipse** you need the **m2eclipse** plugin. A nice guide on how to fully integrate can be found here: http://www.theserverside.com/news/1363817/Introduction-to-m2eclipse
 
